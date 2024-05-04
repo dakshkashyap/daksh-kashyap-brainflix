@@ -5,7 +5,6 @@ import Avatar from '../../assets/Images/Mohan-muruge.jpg'
 import UploadIcon from '../../assets/Icons/upload.svg'
 import SearchIcon from '../../assets/Icons/search.svg'
 
-
 export default function Header() {
     return (
         <>
@@ -24,9 +23,9 @@ export default function Header() {
                         <img className="header__avatar-img"src={Avatar} alt="user avatar"/>
                     </div>
                     <div className="header__button-container">
-                        <button className="header__button section-header">
+                        <button className="header__button">
                             <img className="header__button-img" src={UploadIcon} alt="upload icon" />
-                            <span className="header__button-text">UPLOAD</span>
+                            <span className="header__button-text body-copy">UPLOAD</span>
                         </button>
                     </div>
                 </div>

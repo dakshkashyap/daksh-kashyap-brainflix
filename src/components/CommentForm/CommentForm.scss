@@ -1,0 +1,110 @@
+@use "../../styles/partials/global" as *;
+@use "../../styles/partials/variables" as *;
+@use "../../styles/partials/mixins" as *;
+@use "../../styles/partials/typography" as *;
+
+.conversation {
+  &__comment-number {
+    padding-left: 1rem;
+    padding-bottom: 1rem;
+    @include tablet {
+      padding-left: 0;
+    }
+    @include desktop {
+      padding-left: 9rem;
+    }
+  }
+  &__wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0 1rem;
+    @include tablet {
+      padding: 1rem 2rem;
+      justify-content: flex-start;
+      align-items: center;
+    }
+    @include desktop {
+      padding: 1rem 0;
+      padding-left: 9rem;
+      gap: 2rem;
+    }
+  }
+  &__form {
+    @include tablet {
+      display: flex;
+      align-items: center;
+    }
+  }
+  &__title-box-container {
+    @include tablet {
+      display: flex;
+      flex-wrap: wrap;
+      padding-right: 0;
+      margin-right: 0;
+    }
+  }
+  &__box {
+    border: solid 1px $secondary-mercury;
+    border-radius: 4px;
+    resize: none;
+    color: $primary-black;
+    background: $secondary-alabaster;
+    font-family: "Avenir Next";
+    height: 6rem;
+    margin: 0;
+    width: 100%;
+    @include tablet {
+      height: 2.5rem;
+      width: 29rem;
+    }
+    @include desktop {
+      width: 25rem;
+    }
+  }
+  &__title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $primary-silver;
+    text-transform: uppercase;
+  }
+  &__avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    object-position: left;
+    object-fit: cover;
+    margin-top: 1rem;
+  }
+  &__button {
+    background-repeat: no-repeat;
+    background-position: 5px center;
+    border-radius: 0.3rem;
+    background-size: 1.2rem;
+    border: none;
+    border-radius: 4px;
+    background-image: url(../../assets/Icons/add_comment.svg);
+    background-color: $primary-blue;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: $primary-white;
+    margin-top: 1rem;
+    height: 2rem;
+    width: 100%;
+    cursor: pointer;
+    @include tablet {
+      width: 29%;
+      height: 2.3rem;
+      margin-top: 1.4rem;
+      align-items: center;
+    }
+    @include desktop {
+      //margin-right: 1rem;
+      margin-left: -5rem;
+      width: 25%;
+    }
+    &:hover {
+      background-color: $secondary-dark-blue;
+    }
+  }
+}

@@ -1,0 +1,104 @@
+@use "../../styles/partials/global" as *;
+@use "../../styles/partials/variables" as *;
+@use "../../styles/partials/mixins" as *;
+@use "../../styles/partials/typography" as *;
+
+.header {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  @include tablet {
+    padding: 0 2rem;
+  }
+  @include desktop {
+    padding: 0 9rem;
+  }
+  &__container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    @include tablet {
+      display: flex;
+      flex-direction: row;
+    }
+  }
+
+  &__form {
+    width: 100%;
+    @include tablet {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.5rem;
+    }
+  }
+  &__input {
+    background-repeat: no-repeat;
+    background-position: 5px center;
+    border-radius: 0.3rem;
+    background-image: url(../../assets/Icons/search.svg);
+    padding: 0.5rem 2rem;
+    width: 100%;
+    border: 1px solid $secondary-mercury;
+    background-color: $secondary-alabaster;
+    font-size: 0.813rem;
+    @include tablet {
+      width: 15rem;
+      height: 2.5rem;
+    }
+  }
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0;
+    gap: 0.5rem;
+  }
+  &__avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    object-position: left;
+    object-fit: cover;
+    @include tablet {
+      display: none;
+    }
+    &-2 {
+      display: none;
+      @include tablet {
+        display: inline-block;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        object-position: left;
+        object-fit: cover;
+      }
+    }
+  }
+  &__btn {
+    background-repeat: no-repeat;
+    background-position: 5px center;
+    border-radius: 0.3rem;
+    text-transform: uppercase;
+    font-size: 0.813rem;
+    background-image: url(../../assets/Icons/upload.svg);
+    background-size: 1.3rem;
+    height: 2.5rem;
+    width: 100%;
+    border: none;
+    color: $primary-white;
+    background-color: $primary-blue;
+    cursor: pointer;
+    @include tablet {
+      width: 27%;
+    }
+    @include desktop {
+      width: 9rem;
+    }
+    &:hover {
+      background-color: $secondary-dark-blue;
+    }
+  }
+}

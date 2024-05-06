@@ -1,0 +1,21 @@
+@use "../../styles/partials/variables" as *;
+@use "../../styles/partials/mixins" as *;
+
+.main-video {
+  display: flex;
+  background: {
+    position: center;
+    size: cover;
+    repeat: no-repeat;
+  }
+  width: 100%;
+
+  @include tablet {
+    background-color: $secondary-dark-black;
+  }
+
+  @include desktop {
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+}

@@ -1,0 +1,27 @@
+@use "../../styles/partials/global" as *;
+@use "../../styles/partials/variables" as *;
+@use "../../styles/partials/mixins" as *;
+@use "../../styles/partials/typography" as *;
+
+.main-video {
+  display: flex;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  //object-fit: cover;
+  //height: 60vh;
+  height: 12rem;
+  height: auto;
+  width: 100%;
+  @include tablet {
+    height: 35rem;
+    height: auto;
+    background: $secondary-dark-black;
+  }
+  @include desktop {
+    height: 42rem;
+    height: auto;
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+}

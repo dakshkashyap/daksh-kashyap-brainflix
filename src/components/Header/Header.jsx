@@ -16,10 +16,18 @@ export default function Header() {
                 placeholder="Search"
                 type="text"
               />
-              <img className="header__avatar" src={Avatar} alt="mohan-muruge-avatar" />
+              <img
+                className="header__avatar"
+                src={Avatar}
+                alt="mohan-muruge-avatar"
+              />
             </div>
             <button className="header__btn">Upload</button>
-            <img className="header__avatar-2" src={Avatar} alt="mohan-muruge-avatar" />
+            <img
+              className="header__avatar-2"
+              src={Avatar}
+              alt="mohan-muruge-avatar"
+            />
           </form>
         </div>
       </header>

@@ -2,20 +2,13 @@
 @use "../../styles/partials/mixins" as *;
 
 .main-video {
-  display: flex;
-  background: {
-    position: center;
-    size: cover;
-    repeat: no-repeat;
-  }
+  object-fit: cover;
   width: 100%;
-
   @include tablet {
-    background-color: $secondary-dark-black;
+    padding: 0 2rem;
+    background: $secondary-dark-black;
   }
-
   @include desktop {
-    padding-left: 10%;
-    padding-right: 10%;
+    padding: 0 13.5rem;
   }
 }

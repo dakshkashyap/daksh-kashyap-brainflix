@@ -1,17 +1,9 @@
 import "./MainVideo.scss";
 
-const MainVideo = function (singleVideo, handleVideoClick) {
+const MainVideo = function ({ poster }) {
   return (
-    <section
-      onClick={() => {
-        handleVideoClick(singleVideo.id);
-      }}
-    >
-      <video
-        className="main-video"
-        poster={singleVideo.poster}
-        controls
-      ></video>
+    <section>
+      <video className="main-video" poster={poster} controls></video>
     </section>
   );
 };

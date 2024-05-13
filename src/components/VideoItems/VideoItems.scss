@@ -1,19 +1,21 @@
 @use "../../styles/partials/variables" as *;
 @use "../../styles/partials/mixins" as *;
 
+li a {
+  display: flex;
+  align-items: center;
+  width: 190%;
+  padding-bottom: 1rem;
+  gap: 1rem;
+  text-decoration: none;
+  color: $primary-black;
+}
+
 .video__img {
   width: 7.3rem;
   height: 4.5rem;
   object-fit: cover;
   border-radius: 4px;
-}
-
-.video__list-item {
-  display: flex;
-  align-items: center;
-  width: 200%;
-  padding-bottom: 1rem;
-  gap: 1rem;
 }
 
 .video__container {
@@ -24,4 +26,8 @@
   overflow: hidden;
   padding-bottom: 0.5rem;
   font-weight: 600;
+}
+
+.video__list-item {
+  list-style-type: none;
 }

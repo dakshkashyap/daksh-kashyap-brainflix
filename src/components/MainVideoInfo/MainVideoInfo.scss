@@ -6,28 +6,25 @@
 .main-info {
   @include tablet {
     padding: 0 1rem;
-    padding-top: 1.5rem;
   }
   @include desktop {
-    padding-left: 9rem;
-    padding-right: 30rem;
-    padding-top: 2rem;
+    padding: 0;
   }
   &__header {
-    padding: 1rem 0;
+    padding-top: 0.5rem;
     margin: 0 1rem;
     line-height: 2rem;
     font-size: 1.5rem;
-    font-weight: 600;
+    font-weight: 700;
     border-bottom: solid 1px $secondary-mercury;
     @include tablet {
       font-size: 2.063rem;
-      font-weight: 700;
       border: none;
+      padding-top: 1.5rem;
     }
     @include desktop {
+      padding-top: 1.5rem;
       margin: 0;
-      padding-bottom: 0;
     }
   }
   &__container {
@@ -62,7 +59,7 @@
       margin: 0;
     }
     &--bold {
-      color: black;
+      color: $primary-black;
       font-weight: bold;
     }
   }
@@ -109,9 +106,6 @@
     }
     @include desktop {
       padding: 2rem 1rem 2rem 0;
-      padding-left: 9rem;
-      padding-right: 30rem;
-      padding-top: 1rem;
     }
     &__comment {
       padding-top: 1rem;

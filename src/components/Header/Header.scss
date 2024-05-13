@@ -35,14 +35,14 @@
     }
   }
   &__input {
-    background-repeat: no-repeat;
-    background-position: 5px center;
-    border-radius: 0.3rem;
     background-image: url(../../assets/Icons/search.svg);
     padding: 0.5rem 2rem;
     width: 100%;
     border: 1px solid $secondary-mercury;
     background-color: $secondary-alabaster;
+    background-repeat: no-repeat;
+    background-position: 5px center;
+    border-radius: 0.3rem;
     font-size: 0.813rem;
     @include tablet {
       width: 15rem;
@@ -81,7 +81,13 @@
     background-repeat: no-repeat;
     background-position: 5px center;
     border-radius: 0.3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
     text-transform: uppercase;
+    font-weight: 600;
     font-size: 0.813rem;
     background-image: url(../../assets/Icons/upload.svg);
     background-size: 1.3rem;

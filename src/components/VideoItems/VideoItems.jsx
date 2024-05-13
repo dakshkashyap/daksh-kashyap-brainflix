@@ -1,19 +1,16 @@
 import "./VideoItems.scss";
+import { Link } from "react-router-dom";
 
-function VideoItem({ singleVideo, handleVideoClick }) {
-  const { id, image, title, channel } = singleVideo;
-
-  const handleClick = () => {
-    handleVideoClick(id);
-  };
-
+function VideoItem({ title, channel, image, filtered, onClick }) {
   return (
-    <li className="video__list-item" onClick={handleClick}>
-      <img className="video__img" src={image} alt="video-list-item" />
-      <div className="video__container">
-        <p className="video__title">{title}</p>
-        <p className="video__channel">{channel}</p>
-      </div>
+    <li className="video__list-item" onClick={onClick}>
+      <Link key={filtered.id} to={`/videos/${filtered.id}`}>
+        <img className="video__img" src={image} alt="video-list-item" />
+        <div className="video__container">
+          <p className="video__title">{title}</p>
+          <p className="video__channel">{channel}</p>
+        </div>
+      </Link>
     </li>
   );
 }

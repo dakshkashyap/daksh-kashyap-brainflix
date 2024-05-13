@@ -1,17 +1,27 @@
+import React, { useState } from "react";
 import "./CommentForm.scss";
 import Avatar from "../../assets/Images/Mohan-muruge.jpg";
 
-function CommentForm(props) {
+function CommentForm({ commentNum, handleOnSubmit }) {
+  const [comment, setComment] = useState("");
+
+  //clear text field and prevent default behaviour after submitting
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    handleOnSubmit(event);
+    setComment("");
+  };
+
   return (
     <>
       <div className="conversation">
         <p className="conversation__comment-number">
-          {props.commentArr.length} Comments
+          {commentNum.comments.length} Comments
         </p>
       </div>
       <section className="conversation__wrapper">
         <img className="conversation__avatar" src={Avatar} alt="avatar" />
-        <form className="conversation__form">
+        <form className="conversation__form" onSubmit={handleSubmit}>
           <div className="conversation__title-box-container">
             <label className="conversation__title">join the conversation</label>
             <textarea
@@ -21,6 +31,8 @@ function CommentForm(props) {
               id="comment"
               cols="30"
               rows="5"
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
             ></textarea>
           </div>
           <button className="conversation__button" type="submit">

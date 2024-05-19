@@ -8,8 +8,7 @@ import CommentForm from "../../components/CommentForm/CommentForm";
 import CommentList from "../../components/CommentList/CommentList";
 import VideoList from "../../components/VideoList/VideoList";
 
-export const api = "https://unit-3-project-api-0a5620414506.herokuapp.com/";
-const apiKey = "?api_key=47e54998-b819-4750-ab0c-13cf53fec56d";
+export const api = "http://localhost:5050/";
 
 function HomePage() {
   const [videoList, setVideoList] = useState([]);
@@ -19,28 +18,32 @@ function HomePage() {
 
   //render items once
   useEffect(() => {
+    //get video list
+    function getVideos() {
+      axios
+        .get(`${api}videos`)
+        .then((response) => {
+          setVideoList(response.data);
+          setIsNewVideoSelected(true);
+        })
+        .catch(() => {
+          console.error("Error fetching videos:", error);
+        });
+    }
+
     getVideos();
   }, []);
-
-  //get video list
-  function getVideos() {
-    axios
-      .get(`${api}videos${apiKey}`)
-      .then((response) => {
-        setVideoList(response.data);
-        setIsNewVideoSelected(true);
-      })
-      .catch(() => {});
-  }
 
   //getting selected video data
   const getVideo = useCallback((videoId) => {
     axios
-      .get(`${api}videos/${videoId}${apiKey}`)
+      .get(`${api}videos/${videoId}`)
       .then((res) => {
         setSelectedVideo(res.data);
       })
-      .catch(() => {});
+      .catch(() => {
+        console.error("Error fetching videos:", error);
+      });
   }, []);
 
   //window scroll for video list
@@ -61,43 +64,6 @@ function HomePage() {
       getVideo(id);
     }
   }, [videoList, getVideo, videoId]);
-
-  //comment submit
-  const handleOnSubmit = (event) => {
-    //newcomment object
-    const newComment = {
-      name: "You",
-      comment: event.target.comment.value,
-    };
-
-    //if text box is empty alert error
-    if (event.target.comment.value !== "") {
-      axios
-        .post(`${api}videos/${selectedVideo.id}/comments/${apiKey}`, newComment)
-        .then(() => {
-          getVideo(selectedVideo.id);
-        })
-        .catch((error) => {
-          console.log(error);
-        });
-    } else {
-      alert("Please enter your comment");
-    }
-  };
-
-  //delete function
-  const handleOnClickDelete = function (commentId) {
-    axios
-      .delete(
-        `${api}videos/${selectedVideo.id}/comments/${commentId}/${apiKey}`
-      )
-      .then(() => {
-        getVideo(selectedVideo.id);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
 
   return (
     <>

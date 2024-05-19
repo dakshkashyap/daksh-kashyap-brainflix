@@ -12,6 +12,29 @@ function CommentForm({ commentNum, handleOnSubmit }) {
     setComment("");
   };
 
+  //comment submit
+  const handleOnSubmit = (event) => {
+    //newcomment object
+    const newComment = {
+      name: "You",
+      comment: event.target.comment.value,
+    };
+
+    //if text box is empty alert error
+    if (event.target.comment.value !== "") {
+      axios
+        .post(`${api}videos/${selectedVideo.id}/comments`, newComment)
+        .then(() => {
+          getVideo(selectedVideo.id);
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    } else {
+      alert("Please enter your comment");
+    }
+  };
+
   return (
     <>
       <div className="conversation">

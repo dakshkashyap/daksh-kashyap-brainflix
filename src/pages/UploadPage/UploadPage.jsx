@@ -2,43 +2,56 @@ import UploadLogo from "../../assets/Images/Upload-video-preview.jpg";
 import "./UploadPage.scss";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
+export const api = "http://localhost:5050/";
 function Upload() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const navigate = useNavigate();
 
   const handleChangeTitle = (event) => {
     setTitle(event.target.value);
   };
+
   const handleChangeDescription = (event) => {
     setDescription(event.target.value);
   };
 
-  //check for form validation
   const isFormValid = () => {
-    if (title === "" || description === "") {
-      return false;
-    }
-    return true;
+    return title !== "" && description !== "";
   };
 
-  //prevent default behaviour after submitting
+  const handleOnClickHome = () => {
+    navigate("/");
+  };
+
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    //alert based on validation
     if (isFormValid()) {
-      alert("Thank you for uploading!");
-      handleOnClickHome();
+      const newVideo = {
+        title: title,
+        description: description,
+        image: "/images/image.jpg",
+        views: 0,
+        likes: 0,
+        timestamp: Date.now(),
+        channel: "Your Channel",
+      };
+
+      axios
+        .post(`${api}videos`, newVideo)
+        .then(() => {
+          alert("Thank you for uploading!");
+          handleOnClickHome();
+        })
+        .catch((error) => {
+          console.error("Error uploading video:", error);
+        });
     } else {
       alert("Please check your form.");
     }
-  };
-
-  //navigate back to home after submitting
-  const navigate = useNavigate();
-  const handleOnClickHome = function () {
-    navigate("/");
   };
 
   return (
@@ -83,11 +96,7 @@ function Upload() {
               </div>
             </div>
             <div className="upload__button-wrapper">
-              <button
-                onClick={handleSubmit}
-                className="upload__submit"
-                type="submit"
-              >
+              <button className="upload__submit" type="submit">
                 publish
               </button>
               <button

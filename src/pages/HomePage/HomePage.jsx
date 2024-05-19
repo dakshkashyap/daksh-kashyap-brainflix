@@ -18,21 +18,19 @@ function HomePage() {
 
   //render items once
   useEffect(() => {
-    //get video list
-    function getVideos() {
-      axios
-        .get(`${api}videos`)
-        .then((response) => {
-          setVideoList(response.data);
-          setIsNewVideoSelected(true);
-        })
-        .catch(() => {
-          console.error("Error fetching videos:", error);
-        });
-    }
-
     getVideos();
   }, []);
+
+  //get video list
+  function getVideos() {
+    axios
+      .get(`${api}videos`)
+      .then((response) => {
+        setVideoList(response.data);
+        setIsNewVideoSelected(true);
+      })
+      .catch(() => {});
+  }
 
   //getting selected video data
   const getVideo = useCallback((videoId) => {
@@ -41,9 +39,7 @@ function HomePage() {
       .then((res) => {
         setSelectedVideo(res.data);
       })
-      .catch(() => {
-        console.error("Error fetching videos:", error);
-      });
+      .catch(() => {});
   }, []);
 
   //window scroll for video list
@@ -64,6 +60,43 @@ function HomePage() {
       getVideo(id);
     }
   }, [videoList, getVideo, videoId]);
+
+  //comment submit
+  const handleOnSubmit = (event) => {
+    //newcomment object
+    const newComment = {
+      name: "You",
+      comment: event.target.comment.value,
+    };
+
+    //if text box is empty alert error
+    if (event.target.comment.value !== "") {
+      axios
+        .post(`${api}videos/${selectedVideo.id}/comments`, newComment)
+        .then(() => {
+          getVideo(selectedVideo.id);
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    } else {
+      alert("Please enter your comment");
+    }
+  };
+
+  //delete function
+  const handleOnClickDelete = function (commentId) {
+    axios
+      .delete(
+        `${api}videos/${selectedVideo.id}/comments/${commentId}`
+      )
+      .then(() => {
+        getVideo(selectedVideo.id);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
   return (
     <>
